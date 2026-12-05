@@ -8,3 +8,6 @@ spec:
     - dnsName: "external.${SECRET_DOMAIN}"
       recordType: CNAME
       targets: ["7a6c3b7a-bea7-4e72-bcd3-60a3156c67ea.cfargotunnel.com"]
+    - dnsName: "*.${SECRET_DOMAIN}"
+      recordType: CNAME
+      targets: ["external.${SECRET_DOMAIN}"]
