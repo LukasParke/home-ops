@@ -1,0 +1,30 @@
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: coolify
+spec:
+  endpoints:
+    - ip:
+        address: 10.10.10.137
+        port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: coolify-fallback
+  annotations:
+    external-dns.alpha.kubernetes.io/controller: none
+    external-dns.kubernetes.io/controller: none
+    gatus.home-operations.com/enabled: "false"
+    gethomepage.dev/enabled: "false"
+spec:
+  parentRefs:
+    - name: envoy-external
+      namespace: network
+      sectionName: https
+  rules:
+    - backendRefs:
+        - group: gateway.envoyproxy.io
+          kind: Backend
+          name: coolify
