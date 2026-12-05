@@ -5,6 +5,9 @@ metadata:
   name: infisical-database
 spec:
   instances: 2
+  postgresql:
+    parameters:
+      ssl_groups: "X25519MLKEM768:X25519:prime256v1"
   storage:
     size: 5Gi
     storageClass: ceph-rbd
