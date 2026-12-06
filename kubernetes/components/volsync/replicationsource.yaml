@@ -10,8 +10,10 @@ spec:
   restic:
     repository: ${VOLSYNC_APP}-volsync-restic
     # Snapshot works against the ceph-rbd VolumeSnapshotClass, so live RWO
-    # volumes back up without app downtime.
+    # volumes back up without app downtime. Use ceph-rbd-delete for ephemeral
+    # PiT clones so deleted clone PVCs reclaim their PV and parent RBD snapshot.
     copyMethod: Snapshot
+    storageClassName: ceph-rbd-delete
     volumeSnapshotClassName: ceph-rbd
     cacheStorageClassName: ceph-rbd
     cacheCapacity: ${VOLSYNC_CACHE_CAPACITY:=2Gi}
