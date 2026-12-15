@@ -4,6 +4,7 @@ kind: Kustomization
 components:
   - ../../../../components/volsync
 resources:
+  - ./volsync.sops.yaml
   - ./rbac.yaml
   - ./helmrelease.yaml
   - ./ocirepository.yaml

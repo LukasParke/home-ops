@@ -1,0 +1,21 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: rest-server
+spec:
+  ca:
+    secretName: rest-server-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: rest-server
+spec:
+  secretName: rest-server-tls
+  dnsNames:
+    - rest-server.volsync-system
+    - rest-server.volsync-system.svc.cluster.local
+  issuerRef:
+    name: rest-server
+    kind: Issuer

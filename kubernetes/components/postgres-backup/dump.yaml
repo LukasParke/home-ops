@@ -1,0 +1,55 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ${BACKUP_NAME}-backup
+spec:
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          initContainers:
+            - name: dump
+              image: ghcr.io/cloudnative-pg/postgresql:18.4-system-trixie
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  pg_dump --format=custom --lock-wait-timeout=30s --file=/work/backup
+                  pg_restore --file=/dev/null /work/backup
+              env:
+                - name: PGSSLMODE
+                  value: require
+                - name: PGHOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: ${BACKUP_NAME}-app
+                      key: host
+                - name: PGDATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: ${BACKUP_NAME}-app
+                      key: dbname
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: ${BACKUP_NAME}-app
+                      key: username
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: ${BACKUP_NAME}-app
+                      key: password
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 1536Mi
+              volumeMounts:
+                - name: work
+                  mountPath: /work

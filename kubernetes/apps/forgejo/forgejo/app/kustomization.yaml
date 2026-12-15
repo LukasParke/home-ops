@@ -4,6 +4,9 @@ kind: Kustomization
 components:
   - ../../../../components/volsync
 resources:
+  - ../../../../components/postgres-backup
+  - ./backup.sops.yaml
+  - ./volsync.sops.yaml
   - ./cluster-postgres.yaml
   - ./ocirepository.yaml
   - ./helmrelease.yaml

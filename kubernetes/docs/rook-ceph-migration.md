@@ -160,15 +160,42 @@ Per app, once it runs on ceph-rbd:
          kind: Secret
    ```
 
-3. First run: restic repos auto-initialize on the first backup against
+3. Add an app-local SOPS Secret named `<app>-volsync-restic` to the app's
+   resources. Use a unique `RESTIC_PASSWORD` for a new repository, or retain
+   the original for an existing one. Set `RESTIC_REPOSITORY` to
+   `rest:https://rest-server.volsync-system:8000/<app>`, `RESTIC_REST_USERNAME`
+   to the app name, and `RESTIC_REST_PASSWORD` to a separate random password.
+   Include the public root `ca.crt` from the existing client secrets. Add the
+   matching bcrypt entry to the server's encrypted htpasswd file and check the
+   NetworkPolicy allows movers from the namespace.
+4. First run: restic repos auto-initialize on the first backup against
    rest-server. Verify: `kubectl -n default get replicationsource <app>`
    shows `status.lastSyncTime` set, and the repo directory appears under
    `volsync-system/restic-repo/` on the share.
 
-For CNPG clusters, back up PVC `<cluster>-1` (or `-2`) the same way. VolSync
-gives crash-consistent copies — restoring them is safe (Postgres replays WAL
-on start) but not point-in-time. Scheduled `pg_dump` logical backups are the
-planned follow-up.
+## PostgreSQL and etcd recovery
+
+At 01:05–01:45 UTC each day, five CronJobs dump the application databases
+from their CNPG primary Services and snapshot etcd via a Talos account with
+only `os:etcd:backup`. Each writes a separate encrypted Restic repository
+to the NAS at `<namespace>/<cluster>-backup` or `system-upgrade/etcd-backup`.
+Retention is 14 daily and four weekly snapshots. Keep the SOPS age identity
+outside the cluster. The jobs do not back up media, archive WAL, or provide
+point-in-time recovery. NAS snapshots and off-site replication are separate.
+
+1. Mount the repository read-only. Set `RESTIC_REPOSITORY` to its path
+   and load `RESTIC_PASSWORD` from the matching app's `backup.sops.yaml`
+   (`stringData.password`). Run `restic --no-lock snapshots`, then
+   `restic --no-lock restore <id> --target <private-dir> --verify`.
+2. For PostgreSQL, create a disposable empty database with the matching
+   server major and extensions. Use `pg_restore --exit-on-error --no-owner
+   --no-acl -d <test-db> <private-dir>/work/backup` as its owner. For Immich,
+   use its VectorChord image and preload `vchord.so`. Check tables and data
+   before cutover. These are single-database dumps, not global roles.
+3. For etcd, inspect `<private-dir>/work/backup` using `etcdutl snapshot status`.
+   Never restore over live quorum. Follow the Talos disaster-recovery procedure
+   with the original cluster secrets if quorum is lost. Remove extracted
+   plaintext and unset credentials when finished.
 
 ## Restoring from a backup
 
@@ -186,6 +213,9 @@ planned follow-up.
      trigger: {}
      restic:
        repository: <app>-volsync-restic
+       customCA:
+         secretName: <app>-volsync-restic
+         key: ca.crt
        destinationPVC: <pvc-name>
        copyMethod: Direct
        accessModes: [ReadWriteOnce]
@@ -203,7 +233,9 @@ the VolSync usage docs.
   (`CephHealthWarning` etc.) fire into kube-prometheus-stack.
 - Node upgrades (tuppr): Rook manages PDBs and sets `noout` during drains;
   expect brief PG-recovery I/O after each node returns. Upgrade one node at a
-  time and wait for `HEALTH_OK` between nodes.
+  time. The Tuppr health check blocks upgrades on crashes and data health
+  warnings. Only the four known legacy CSI authentication warnings are allowed
+  until all clients can migrate to aes256k.
 - Capacity: ~465Gi usable at replica 3. Watch `ceph df`; stay under ~75%.
 - Drive replacement: `kubectl -n rook-ceph get cephosd`; Rook OSD
   removal/replace flow in the rook docs.

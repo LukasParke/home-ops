@@ -1,0 +1,44 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ${BACKUP_NAME}-backup
+spec:
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            node-role.kubernetes.io/control-plane: ""
+          initContainers:
+            - name: snapshot
+              image: ghcr.io/siderolabs/talosctl:v1.13.13
+              args: ["--endpoints", "$(NODE_IP)", "--nodes", "$(NODE_IP)", "etcd", "snapshot", "/work/backup"]
+              env:
+                - name: NODE_IP
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: status.hostIP
+                - name: TALOSCONFIG
+                  value: /var/run/secrets/talos.dev/config
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 1536Mi
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                - name: talos
+                  mountPath: /var/run/secrets/talos.dev
+                  readOnly: true
+          volumes:
+            - name: talos
+              secret:
+                secretName: etcd-snapshot

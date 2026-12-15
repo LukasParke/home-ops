@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: immich-database-backup
+stringData:
+  password: ENC[AES256_GCM,data:wkv7NbaudgFYHcivf4is1d1VsJomzo25mkMMojdNeWVVE/4qfcx5w95K7Wk25sLXnJ1ltGmrx0kw9WOe15XnHQ==,iv:j5LYG/7XLz+8f3CozADZp3FsfNQVrn0IBiCV0ArQjg0=,tag:DC49jJ2plYmHbOyjtF6jTg==,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBWN1o2WFpPbVlITmFGb2w1
+        L2QrcTBLZ1FyanozdUt2d1NlbFNLbFdKY0hVCjMycVpFdlNidy80aVJuZDRTajFW
+        Qm9NaWdBc1VwaXpVbkpWdjM3RnQrWnMKLS0tIGJDRHV0dS9tbUxoVG9BeTY2bjg2
+        ZloxbTZUS2R0TkpteGt1Ny9DN1cvdXMK15aXk+x1zlnOmn2VKxA9b9cQ2L2opJ2x
+        ndV8+1zaFWd4aBgUUq2kpUlZz7JBqR/jNIkMpRtqEtrERdqBxBqSDg==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1p6s652l0dn5k5ekcq56f372zq5wmvw0sv29zrw3hvck8jd8p74kqdcp86z
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-14T23:54:17Z"
+  mac: ENC[AES256_GCM,data:0JqiAdTDjzj3fx5Mv4vCKK6CsJiuya6V4wdiZCxtCqC9K5MGrS5ZFMS6QqGDuxsx1TYq/mUfM5UJoYQ2gYRveI3M0ylmfr3jPsxEpmu5ss+MArTl7Tr+CaoGkuZrzpsmjBDJBj0Qyk5l5EmgUcU6UMwjC3wg28myealLN/OpBew=,iv:niXGqlOD+eQU9jj+5e6UNlQgzUefiFYgiUBPWVLGkAs=,tag:mWpOHYeK/45jy9J3U/e0Fw==,type:str]
+  mac_only_encrypted: true
+  version: 3.13.2

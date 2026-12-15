@@ -24,6 +24,25 @@ spec:
         groups:
           - name: home-ops
             rules:
+              - alert: RecoveryBackupOverdue
+                expr: |
+                  time() - (
+                    kube_cronjob_status_last_successful_time{cronjob=~"(.*-database|etcd)-backup"}
+                    or on (namespace, cronjob)
+                    kube_cronjob_created{cronjob=~"(.*-database|etcd)-backup"}
+                  ) > 26 * 3600
+                for: 10m
+                labels:
+                  severity: critical
+                annotations:
+                  summary: "{{ $labels.namespace }}/{{ $labels.cronjob }} has no successful backup in 26 hours"
+              - alert: VolSyncBackupOutOfSync
+                expr: volsync_volume_out_of_sync{role="source"} == 1
+                for: 1h
+                labels:
+                  severity: warning
+                annotations:
+                  summary: "VolSync backup is overdue for {{ $labels.obj_namespace }}/{{ $labels.obj_name }}"
               - alert: ContainerRestartingFrequently
                 expr: increase(kube_pod_container_status_restarts_total[1h]) >= 2
                 for: 5m

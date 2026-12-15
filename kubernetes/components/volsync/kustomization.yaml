@@ -5,7 +5,7 @@
 #
 #   postBuild:
 #     substitute:
-#       VOLSYNC_APP: radarr        # unique Secret, restic repo path, and snapshot tag
+#       VOLSYNC_APP: radarr        # supply the app-local radarr-volsync-restic Secret
 #       VOLSYNC_PVC: radarr        # source PVC to back up
 #       VOLSYNC_SCHEDULE: "0 3 * * *"
 #
@@ -13,5 +13,4 @@
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 resources:
-  - ./secret.sops.yaml
   - ./replicationsource.yaml

@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: etcd-backup
+stringData:
+  password: ENC[AES256_GCM,data:eE/2z+iPqE/PiLAwBEpDqKaHz1Az7pKrlTx2GRZYBBTEaF9VEy5mlZSky/IJ7xpYCq1ZpH0gWKgplulFObcadg==,iv:Qpg4WG3wPQuG4TET1Ey+uUvZFc/i+auBNyAGIZTy8NA=,tag:kUyB/17Ilwr3FLeoOxrfaw==,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBZRExVcS9GQzRuRjQxVHcx
+        V0k2Y1NmQkpoMEVUSSswM2dJNng1ZFhTalhJCjBlbXNLR2FndG5kNFhuZm1BWGNI
+        aG84Kzdsajlaa2NFYUgrNENtVHB2cGsKLS0tIDhWeWE3UDZzMVBzK05ialZlUUZw
+        VWdqSCtEZ0UzM2EraUpSZ0ErbUk5RncK7Mw/Apke5Cl/3f2azE9Obp+v8o1W2ejq
+        tka8pDMUFDUT1whmTPLWJpvc1XeiLg0i4fpQc7H3GgR6ACBSW5egHQ==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1p6s652l0dn5k5ekcq56f372zq5wmvw0sv29zrw3hvck8jd8p74kqdcp86z
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-14T23:54:17Z"
+  mac: ENC[AES256_GCM,data:9UW610CVpWVYVx7Wsx5Bs/SbioEJTmSoCu+OBzSuz7xFWDY8DVfDtv6esyZmjIXpAKoe2fy6nFMlv+00ZJwe10Cjsg0jdJ9e9Gs8JGUnwm0sN9ed+6XhEgOur+X2Ym307MQKTwuWtoLS8f/rc9gIq/o5jvaYyKNpL+IDhC1S1Mw=,iv:rfOBhlcC2ijfl3yPlFWVXsOzL6FUGTEWWXFNxhl0880=,tag:8z4T4AiLdQle37xkzbFqaw==,type:str]
+  mac_only_encrypted: true
+  version: 3.13.2

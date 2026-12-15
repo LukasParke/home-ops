@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: forgejo-database-backup
+stringData:
+  password: ENC[AES256_GCM,data:DwqhYWtc+VALvL3LPlS3297wu0i1XiJYkrk8OEb9pXg9v+6UCpkHS04iSiYEc+HSEW2WtmgzK5dc3Lz8CLcsUA==,iv:iB1xJP2AbWYnpJWXoriK43HAOjGMRnbVh7hop071RXc=,tag:avnO9a04fFuTbyw8t0kMlQ==,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBKL2Vwb1BOTEZubXFWZzVn
+        RWpMYldkWnJ6QmhkNHcwbEMvYitBdm0vZFYwCm1IWjcwcHArRkFJTjQ0UHJkdHlp
+        b0hPb3hodDBzSU1FZTVYcDVialpWUG8KLS0tIFc5b1lFSDJvQnd5RHpwOXRQVnVE
+        bUh2Q2k3ODRQbUZ4d3ZvWnFGb2hHZmsKgpEwB/SXpQeIkb0DlitIErUkiWoHwgfN
+        IBdEupR8JjjCt0s+ansqtvNOOqrZepidm/9rr/mzXtceUs2D+tufNg==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1p6s652l0dn5k5ekcq56f372zq5wmvw0sv29zrw3hvck8jd8p74kqdcp86z
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-14T23:54:17Z"
+  mac: ENC[AES256_GCM,data:GF61y9vyj7TEHRMrUeOm4r2ogAynShP99AiKBkilogy56bfU2nbPYPJo7QZNfmFR30cblFI31E5pRHSt7wW8tD4LjHiBTHj03OEKfCCXoLCLt/eilQ8QGlMPKWrZ+WljcQ1y3BtsBHC2qPM+rllB5BMUBtX/pBDdHaEjsUMJIq0=,iv:Z4CN3ypak91a1PZxcM5qQ2U15duCRwN0EYv2Fh9uS6w=,tag:W8IXBcPNBHR9MV7zBLbJQA==,type:str]
+  mac_only_encrypted: true
+  version: 3.13.2

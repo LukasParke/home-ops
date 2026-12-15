@@ -8,4 +8,5 @@ components:
 
 resources:
   - ./namespace.yaml
+  - ./etcd/ks.yaml
   - ./tuppr/ks.yaml
