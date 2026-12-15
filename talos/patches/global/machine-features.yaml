@@ -5,5 +5,6 @@ machine:
       enabled: true
       allowedRoles:
         - os:admin
+        - os:etcd:backup
       allowedKubernetesNamespaces:
         - system-upgrade

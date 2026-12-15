@@ -1,0 +1,24 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: rest-server
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: rest-server
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values: [default, forgejo, home-automation]
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/created-by: volsync
+      ports:
+        - protocol: TCP
+          port: 8000

@@ -1,0 +1,22 @@
+kind: Secret
+apiVersion: v1
+metadata:
+  name: rest-server-auth
+data:
+  htpasswd: ENC[AES256_GCM,data:pz+FDgbxPnl962Bu30hxkL+aKSsKHGCIf3u+3Z8whAvOaYYt8ojfGq6Xz/x3/yQXCKbQH+0WcjdKvdDF6Yjk5q2bUFG3oeNmkulAxgPldpmcqyFIAVqnmR3YJ6Lqgz+LHEtPFHuKvYZNNOLf1MU/wEP5qx4QrBZTnDO4fLVTkKq6aZsbCNw8Ai8nh9JWtaf1sCNMB4ruSkDAMU1Uyxg/nxAXwZVogA0GvvYLw+ouofkm9M5UowLXGbsc/hxv1wYa4/tDaTx4CyLgMyk28A5L1LO1lftnwBn34vOnwcSY+JJv1x4aK3cfeXeRaBrYG229LXGTkTDWxuTjI2cs/qxmm+xcNP5Hve9J7CAL71q32Yp7Hf8qxBOOih0WZ6ByCfj3plutGGrDH8C77mVRRE8dyVOwkaROrlraBugUna9buGqUYVB8587YjPfns0Th3SnCzVtGs1elQhY1divGxH3tvNsiU6VojH7FPOikf5aXHUP7n2Aj4km8kv7nflQzmZ59X8yftXgaVv45pxvnEorNjdJric6LaRsOnBf/3qI6806EPSWaqcLtKsf+7/bJpiQEdDJJLvk2fZ9Upcxptwcs1rk86Uo+vqsd6+XL3m3x/ASNBz/hkb4QfLHQr3WCcwgzZoS2bGR9YS5Bcn9Mno3CpH6mNfkpX0ZmH/MjvINPJ7U7QKwKUxILXANqXTfTxkxIe5+qO+XP9Iqyf3zrGroQ/PwM7y3zH0879tfotY35NUTgVDh0SzJRezmIaKivzBcQb4RE30HJDpZemDk/pLE4Ts0qOQEpm8I5WN2aMtg6kueLOPDuDu5e/k0PYNv634G+kE08m0LbV2HcuwmYeaBG2IvzNW/ckLhknIpvzQ40tRRff1FEvGJRZ9xgd0pF631iQN87QPxv9kIbEuMBcjsouU26KCGIwenIywLAVINs/Tj60pPa/AYGBbjN2HYb++cbox0Zj1FE9exbpy57IeTISJAluCH+l9YayQrkRLwKBrUw/5uJmEKG4AedpeRIZc1QchI6453PbH8seFi+oF82Nx/lybKvAffODg7drT0t8Gixz2LYL8VMR0mdCq6UJErqQdn8jKpUnGLQ50LTBC0OfoqBX2EVpJLBIDuuoQAinEswn+DjKgPH2Km/xieQ+JHvhOW1VCW5tKYJf61TBWwYVYXThLKCe7domM1XFy2TLXWyvHAyTO5u070TogytfvrytMQ0ZEvkxkId68XrKxM0R4Q8I9SxK5PCA1uvOMqI1XIqLH1c21YPv0IBp8jX01JyY68VvjzOUkA4EW/Y4BfMbXiuFjgLdntZTT+pxEmNUdkvWAxfBbYLuOR13OZVbJ4ciaT2fZDHSOdvDGYjNaRS5W456rCY4ltGxSlOijHcbvK8WuRrglNpuCNffpZ3QfklgOtNEwzrR0i/L7ucUwANW58Q32Bcsl6Kjt/CdPLNS4LU4vwIEFtwn0Ck1L548qDoc+PAyBNT3OE=,iv:nKTGz+l75HLVxexiK1FQCV4q/GSC5IN6OQZLdVOPmYU=,tag:5G0qKJsBDMmx/e5Tw61Uyw==,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB0NTM1Y1k1WVlXOFV0YTJh
+        dlB0eGQwUHE1TGZOanIzbDJYdURaRUUxRm5jCitVRUhyQUpIV29jbEN3NEVaUmR2
+        TWxvUkYzU1pNZHc4VHd5UWlxUVF5a1EKLS0tIG00cDNzTFN0QitjU09QSUJOcEs3
+        R3UxYm1YRTEyMW43QmxJQjUwNEdEWm8KXZjXPHUVYwFqMyfPpSKRsLUweywuSopB
+        oq6x5nrb4P6MSxQMrE/gDOh+eD4jspCCdngbJUFnq/QhZN13nMwCAA==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1p6s652l0dn5k5ekcq56f372zq5wmvw0sv29zrw3hvck8jd8p74kqdcp86z
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-14T23:53:15Z"
+  mac: ENC[AES256_GCM,data:evYVlSiDjw+RW0vFWSSsOYOpWNOaSupXBpy9DnreauvIg6g7YY7TdjHH6DpKXAdRrGThcUNppg6TaOBvGD5EwHMeImwSI3PFyw9HxNuPnyTM9LAlbNxPHrPUoehshCxiXiewu0q4LtH+cp/EMk1ZtV/MFfpvUpJugX0N7HQLmHw=,iv:eF/WQrZ6jxd38jyRXE0YikNtEcXO68nssKd23XMrtC8=,tag:qfbx541xL2ffTAHkXWEmBg==,type:str]
+  mac_only_encrypted: true
+  version: 3.13.2

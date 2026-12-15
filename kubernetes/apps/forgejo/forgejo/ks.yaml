@@ -21,6 +21,8 @@ spec:
   path: ./kubernetes/apps/forgejo/forgejo/app
   postBuild:
     substitute:
+      BACKUP_NAME: forgejo-database
+      BACKUP_SCHEDULE: "25 1 * * *"
       VOLSYNC_APP: forgejo
       VOLSYNC_PVC: gitea-shared-storage
       VOLSYNC_SCHEDULE: "0 4 * * *"

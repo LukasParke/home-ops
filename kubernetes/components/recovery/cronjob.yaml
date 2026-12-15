@@ -1,0 +1,80 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ${BACKUP_NAME}-backup
+spec:
+  schedule: "${BACKUP_SCHEDULE}"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 1800
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            fsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: archive
+              image: quay.io/backube/volsync:0.16.0
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  test -s /work/backup
+                  if [ ! -f /repo/config ]; then
+                    restic init
+                  fi
+                  restic backup --host "${BACKUP_NAME}" /work/backup
+                  restic check
+                  restic forget --keep-daily 14 --keep-weekly 4 --prune
+              env:
+                - name: RESTIC_REPOSITORY
+                  value: /repo
+                - name: RESTIC_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: ${BACKUP_NAME}-backup
+                      key: password
+                - name: RESTIC_CACHE_DIR
+                  value: /tmp/cache
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 768Mi
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                  readOnly: true
+                - name: repo
+                  mountPath: /repo
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: work
+              emptyDir:
+                medium: Memory
+                sizeLimit: 1Gi
+            - name: tmp
+              emptyDir:
+                sizeLimit: 1Gi
+            - name: repo
+              persistentVolumeClaim:
+                claimName: ${BACKUP_NAME}-backup

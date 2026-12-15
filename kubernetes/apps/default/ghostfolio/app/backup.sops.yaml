@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ghostfolio-database-backup
+stringData:
+  password: ENC[AES256_GCM,data:sk1Bv6HpHN8u04gTbp6QGcR0zQg8FvHeSFnivY9l+k3hruCNBF/5UIeB5mJu/CP9lzr9NA2SpvDgCdCeYkZrTA==,iv:dXA18nqHl01lRx7aKNeh1+b+BMB++/c5EH4ZeBU2vks=,tag:tcii+KYvN4Ylvgp/vJugSA==,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBpMURMNXo2VlY3N1MvUEJu
+        Q2V3ejJsVFNwRVQvcjdpZ3BEVy9sMFFUSEJFCjdWRnZDZW9uaWJmZjFZengxbVNM
+        UFRHRG15d3IzZmR3aWZwTjNXZGlyMTgKLS0tICttVW43Wk5QY1lXY0VKUC9NWWhJ
+        Qkl3VW1tWGxRWEw5K1JSYUlpTXBkWE0KzhQeSkJOo1q0YLoR9JaH+wtKl4nWPwhY
+        TyakJNlfukuwbAoaDEyli/cMgonG2hq2V47ghEWw+nv8X0sGKZEmjw==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1p6s652l0dn5k5ekcq56f372zq5wmvw0sv29zrw3hvck8jd8p74kqdcp86z
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-14T23:54:17Z"
+  mac: ENC[AES256_GCM,data:vwW2G+YO/2mjecbvVIjXnlKdw9xLEAh/fpzvWChuc+aWB+UpyMfh9+h2ISu/MpOEPvxBq7wm/zixOrtEptk1SX949l5XWoqoRRYI4XuA0WsWLl6OzdslRWjJOGi1tiSxx1FUeJ90QbAW6HrMxUoS8Cckz95mEBxpvHgpNYLMzHQ=,iv:WDMuIxMDj8YHx3fLCAyk7v4VPaZoNpWleRYNWlYT4h8=,tag:0qPoY8Y9PB0LFwjm6rlkBA==,type:str]
+  mac_only_encrypted: true
+  version: 3.13.2

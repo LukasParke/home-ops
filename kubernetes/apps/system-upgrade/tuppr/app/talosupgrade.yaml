@@ -6,10 +6,25 @@ metadata:
 spec:
   talos:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
-    version: v1.13.11
+    version: v1.13.13
   talosctl:
     image:
-      tag: v1.13.11
+      tag: v1.13.13
+  healthChecks:
+    - apiVersion: ceph.rook.io/v1
+      kind: CephCluster
+      name: rook-ceph
+      namespace: rook-ceph
+      description: Require ready Ceph with no warnings except the legacy CSI ciphers
+      expr: >-
+        status.phase == 'Ready' &&
+        (status.ceph.health == 'HEALTH_OK' ||
+         (status.ceph.health == 'HEALTH_WARN' &&
+          size(status.ceph.details) > 0 &&
+          status.ceph.details.all(code, code in [
+            'AUTH_EMERGENCY_CIPHERS_SET', 'AUTH_INSECURE_CLIENT_KEY_TYPE',
+            'AUTH_INSECURE_KEYS_ALLOWED', 'AUTH_INSECURE_KEYS_CREATABLE'
+          ])))
   maintenance:
     windows:
       - start: "0 2 * * 0"

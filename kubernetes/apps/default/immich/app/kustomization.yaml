@@ -2,7 +2,19 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - ../../../../components/postgres-backup
+  - ./backup.sops.yaml
   - ./pvc-library.yaml
   - ./cluster-postgres.yaml
   - ./ocirepository.yaml
   - ./helmrelease.yaml
+replacements:
+  - source:
+      kind: Cluster
+      name: immich-database
+      fieldPath: spec.imageName
+    targets:
+      - select:
+          kind: CronJob
+        fieldPaths:
+          - spec.jobTemplate.spec.template.spec.initContainers.[name=dump].image
