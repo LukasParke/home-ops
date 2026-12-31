@@ -12,7 +12,7 @@ spec:
             node-role.kubernetes.io/control-plane: ""
           initContainers:
             - name: snapshot
-              image: ghcr.io/siderolabs/talosctl:v1.13.13
+              image: ghcr.io/siderolabs/talosctl:v1.15.0
               args: ["--endpoints", "$(NODE_IP)", "--nodes", "$(NODE_IP)", "etcd", "snapshot", "/work/backup"]
               env:
                 - name: NODE_IP
